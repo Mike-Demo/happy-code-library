@@ -62,6 +62,7 @@ Architecture notes: [`docs/architecture.md`](docs/architecture.md).
 
 ## Open
 
+- [x] Install and configure Patchstack Connect reporting/widget; retain static hosting and document the unavailable server runtime guard
 - [ ] Brand-token overrides in `theme.css` once final brand colors are chosen
 - [ ] Fully self-hosted CSS + Font Awesome SVGs (currently version-pinned CDN)
 - [ ] Compress `public/showcase/gradient.gif` (~1.6 MB, preview-only)

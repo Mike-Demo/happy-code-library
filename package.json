@@ -10,12 +10,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/copy-static-output.mjs",
+    "build": "patchstack-connect scan && patchstack-connect map --upload && vite build && node scripts/copy-static-output.mjs && patchstack-connect mark-build --dir dist/client",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "postinstall": "patchstack-connect scan",
+    "patchstack:status": "patchstack-connect status",
+    "patchstack:scan": "patchstack-connect scan",
+    "patchstack:check": "patchstack-connect protect --check"
   },
   "dependencies": {
+    "@patchstack/connect": "0.5.87",
     "@tanstack/react-query": "5.101.1",
     "@tanstack/react-router": "1.170.41",
     "@tanstack/react-start": "1.168.60",

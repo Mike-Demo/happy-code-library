@@ -33,3 +33,9 @@ src/.generated/
 *.njsproj
 *.sln
 *.sw?
+
+# Patchstack credential — never commit this
+.patchstackrc.local.json
+
+# Patchstack local runtime cache
+.patchstack/

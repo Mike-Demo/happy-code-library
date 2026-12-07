@@ -27,6 +27,9 @@ import appCss from "../styles.css?url";
  *   runtime on /components, renders an iframe, fetches challenge assets)
  * - app.aikido.dev: Aikido badge image on /licenses
  * - umami-lite.view.fast: private analytics tracker (script + event endpoint)
+ * - cdn.patchstack.com: Patchstack Connector script
+ * - api.patchstack.com: Connector status and account connection requests
+ * - data: on connect-src: Web Awesome fetches embedded SVG icon data URLs
  * - esm.sh: NOT allowed — the site ships the vendored Web Awesome bundle;
  *   CDN mode exists only in docs strings and never executes
  *
@@ -36,11 +39,11 @@ import appCss from "../styles.css?url";
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://js.hcaptcha.com https://*.hcaptcha.com https://umami-lite.view.fast",
+  "script-src 'self' 'unsafe-inline' https://js.hcaptcha.com https://*.hcaptcha.com https://umami-lite.view.fast https://cdn.patchstack.com",
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
   "font-src 'self' https://cdn.jsdelivr.net",
   "img-src 'self' data: https://app.aikido.dev https://*.hcaptcha.com https://brandmylaptop.com",
-  "connect-src 'self' https://cdn.jsdelivr.net https://*.hcaptcha.com https://umami-lite.view.fast",
+  "connect-src 'self' data: https://cdn.jsdelivr.net https://*.hcaptcha.com https://umami-lite.view.fast https://api.patchstack.com",
   "frame-src https://js.hcaptcha.com https://*.hcaptcha.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -92,6 +95,14 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={WEB_AWESOME_HTML_CLASSES}>
       <head>
+        {/* #region patchstack (managed by patchstack-connect — do not edit) */}
+        {import.meta.env.PROD && (
+          <script
+            data-patchstack-build="true"
+            dangerouslySetInnerHTML={{ __html: 'window.__PATCHSTACK_PROD__=true;window.__PATCHSTACK_BUILD__="e5bf348b8e0d";' }}
+          />
+        )}
+        {/* #endregion patchstack */}
         <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         <script defer src="https://umami-lite.view.fast/tracker.js" data-website-id="d641c405-88d7-4b58-9967-1947b733d0df"></script>
         <HeadContent />
@@ -101,6 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
         <script defer src="/co2.min.js" />
         <script defer src="/co2-footer.js" />
+        <script src="https://cdn.patchstack.com/patchstack-widget.js" data-site-uuid="69367263-877f-48b5-be8a-334b1b75df0d" defer data-patchstack-connect-widget="true"></script>
       </body>
     </html>
   );
