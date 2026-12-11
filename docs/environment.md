@@ -20,7 +20,7 @@ optional variable below.
 ## Secrets
 
 Patchstack's local credential file and `.patchstack/` cache are ignored by Git.
-Only `.patchstackrc.json` (public site ID and connection link) is committed.
+Only `.patchstackrc.json` (public site ID and connection state) is committed.
 See [Patchstack setup](patchstack.md) for the deployment requirements and static-site limitation.
 
 If you add server-side hCaptcha verification in a project built from this design

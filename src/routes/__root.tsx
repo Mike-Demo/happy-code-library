@@ -99,7 +99,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {import.meta.env.PROD && (
           <script
             data-patchstack-build="true"
-            dangerouslySetInnerHTML={{ __html: 'window.__PATCHSTACK_PROD__=true;window.__PATCHSTACK_BUILD__="e5bf348b8e0d";' }}
+            dangerouslySetInnerHTML={{ __html: 'window.__PATCHSTACK_PROD__=true;window.__PATCHSTACK_BUILD__="093055912b61";' }}
           />
         )}
         {/* #endregion patchstack */}

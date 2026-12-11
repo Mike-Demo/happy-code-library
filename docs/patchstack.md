@@ -1,6 +1,6 @@
 # Patchstack Connect
 
-`@patchstack/connect@0.5.87` is installed from npm using Bun as a regular
+`@patchstack/connect@0.5.93` is installed from npm using Bun as a regular
 dependency. This is a showcase security integration, not an upstream component
 source: the design system remains `source_type: local`.
 
@@ -20,9 +20,10 @@ or environment values. Treat reporting as a network-dependent build step.
 
 ## Account connection
 
-Open the connection link in `.patchstackrc.json` to attach the existing site to
-your Patchstack account, or run `bun run patchstack:status` to display it.
-Account connection and deployment remain manual.
+The site is already connected to a Patchstack account; `.patchstackrc.json`
+records this as `"claimed": true`. Run `bun run patchstack:status` to display
+the site identity and connection state. Account connection and deployment
+remain manual.
 
 ## Commands
 
